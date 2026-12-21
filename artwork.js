@@ -2,7 +2,8 @@
 // per-frame pixel filter, leaving the GPU free for the interactive models.
 (()=>{
  const modes=['Plain','Halftone','Glow','Reeded glass','Grooves','Waveform','Pixels','Risograph'];
- if(window.visuals)modes.push('Liquid','Prism','Kaleido','Echo','Kaleido dots','Live grooves','Jitter blur','Glass ripples','Silk refraction');
+ if(window.visuals)modes.push('Liquid','Prism','Kaleido','Echo','Kaleido dots','Live grooves','Jitter blur','Glass ripples','Silk refraction','Stipple grain');
+ const stippleGrainMode=modes.indexOf('Stipple grain');
  const liveGroovesMode=modes.indexOf('Live grooves');
  const jitterBlurMode=modes.indexOf('Jitter blur');
  const glassRipplesMode=modes.indexOf('Glass ripples');
@@ -14,12 +15,12 @@
  const blurMode=modes.length;
  modes.push('Blur');
  const stage=document.getElementById('artStage'),picker=document.getElementById('effects');
- const key=i=>i===0?'sound-studies:art:vinyl-70s-kaleido-ht':i===2?'sound-studies:art:cd-pixel-explore':'sound-studies:art:'+i;
- const fixed={0:modes.indexOf('Kaleido dots')>=0?modes.indexOf('Kaleido dots'):modes.indexOf('Halftone'),1:liveGroovesMode>=0?liveGroovesMode:modes.indexOf('Grooves'),2:jitterBlurMode>=0?jitterBlurMode:blurMode,3:glassRipplesMode>=0?glassRipplesMode:modes.indexOf('Grooves'),4:silkRefractionMode>=0?silkRefractionMode:modes.indexOf('Soft light')};
+ const key=i=>i===0?'sound-studies:art:vinyl-70s-stipple-grain':i===2?'sound-studies:art:cd-pixel-explore':'sound-studies:art:'+i;
+ const fixed={0:stippleGrainMode>=0?stippleGrainMode:modes.indexOf('Halftone'),1:liveGroovesMode>=0?liveGroovesMode:modes.indexOf('Grooves'),2:jitterBlurMode>=0?jitterBlurMode:blurMode,3:glassRipplesMode>=0?glassRipplesMode:modes.indexOf('Grooves'),4:silkRefractionMode>=0?silkRefractionMode:modes.indexOf('Soft light')};
  const defaults={};
  const isLive=m=>window.visuals&&m>=8&&m<blendStart;
- const alwaysMove=m=>(liveGroovesMode>=0&&m===liveGroovesMode)||(jitterBlurMode>=0&&m===jitterBlurMode)||(glassRipplesMode>=0&&m===glassRipplesMode)||(silkRefractionMode>=0&&m===silkRefractionMode);
- const visibleFor=(i,m)=>m!==liveGroovesMode&&m!==jitterBlurMode&&m!==glassRipplesMode&&m!==silkRefractionMode;
+ const alwaysMove=m=>(stippleGrainMode>=0&&m===stippleGrainMode)||(liveGroovesMode>=0&&m===liveGroovesMode)||(jitterBlurMode>=0&&m===jitterBlurMode)||(glassRipplesMode>=0&&m===glassRipplesMode)||(silkRefractionMode>=0&&m===silkRefractionMode);
+ const visibleFor=(i,m)=>m!==stippleGrainMode&&m!==liveGroovesMode&&m!==jitterBlurMode&&m!==glassRipplesMode&&m!==silkRefractionMode;
  const selection=albums.map((_,i)=>{
   if(i in fixed)return fixed[i];
   try{const saved=localStorage.getItem(key(i));if(saved!==null&&modes[+saved]&&visibleFor(i,+saved))return +saved}catch{}
@@ -335,16 +336,6 @@
   const centre=c.createRadialGradient(w*.5,h*.55,0,w*.5,h*.55,w*.42);
   centre.addColorStop(0,'#0002');centre.addColorStop(.58,'#0008');centre.addColorStop(1,'#000');
   c.fillStyle=centre;c.fillRect(0,0,w,h);
-  if(mode===1||mode>=4){
-   // Soften the print just beneath the caption; keep the sides textured.
-   const caption=document.getElementById('caption').getBoundingClientRect();
-   c.save();c.globalCompositeOperation='destination-out';
-   c.translate(w/2,h*(caption.top+caption.height/2)/innerHeight);
-   c.scale(Math.min(w*.6,400*w/innerWidth),h*.065);
-   const fade=c.createRadialGradient(0,0,0,0,0,1);
-   fade.addColorStop(0,'#000e');fade.addColorStop(.55,'#000b');fade.addColorStop(1,'#0000');
-   c.fillStyle=fade;c.fillRect(-1,-1,2,2);c.restore();
-  }
   return layer;
  }
  const buttons=modes.map((label,mode)=>{

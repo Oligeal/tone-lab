@@ -258,6 +258,23 @@ window.visuals=(()=>{
    float alpha=mix(vMask*cAlpha,1.,preview);
    pixel=vec4(col*alpha,alpha);return;
   }
+  if(mode==17){
+   // Stipple grain: organic risograph aquatint ink cloud animated with soft curl-like sine waves.
+   vec2 ar=vec2(size.x/max(size.x,size.y),size.y/max(size.x,size.y));
+   vec2 p=(uv-.5)*ar;
+   vec2 q=p;
+   q+=.07*vec2(sin(q.y*5.5+t*.48),cos(q.x*4.9-t*.41));
+   q+=.035*vec2(cos(q.y*11.-t*.62),sin(q.x*10.+t*.53));
+   float luma=grey(textureLod(cover,q+.5,1.3).rgb);
+   float dens=clamp(pow(max(0.,1.-luma),1.08),0.,1.);
+   vec2 grainCoord=floor(uv*size/(preview>.5?1.2:1.8));
+   float n=fract(sin(dot(grainCoord,vec2(12.9898,78.233))+floor(t*6.)*.17)*43758.5453);
+   float speck=smoothstep(1.-dens*.92,1.-dens*.92+.18,n);
+   float radial=length((uv-vec2(.5,.55))*vec2(1.,size.y/size.x));
+   float cAlpha=mix(.16,1.,smoothstep(.06,.42,radial));
+   float alpha=speck*mix(.50*cAlpha,.92,preview);
+   pixel=vec4(ink*alpha,alpha);return;
+  }
   vec2 p=(uv-.5)*size/max(size.x,size.y);
   vec3 rgb;float strength=.72;
   if(mode==8){

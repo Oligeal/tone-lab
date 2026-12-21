@@ -2,7 +2,7 @@
   // Reference swatches. Give smaller type a separate ink where the display
   // pairing is better suited to large letters and graphic accents.
   const studies = [
-    // 1970s / Record Player has a fixed Cream & oxblood palette and Halftone background.
+    // 1970s / Record Player has a fixed Cream & oxblood palette and Stipple grain animated background.
     [['Cream & oxblood', '#e5dfd1', '#4a272d']],
     // 1980s / Walkman has a fixed Pool blue & hot magenta palette and Grooves background.
     [['Pool blue & hot magenta', '#15c3ff', '#ea3d85']],
