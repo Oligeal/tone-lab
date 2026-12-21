@@ -164,7 +164,7 @@ window.visuals=(()=>{
    float flicker=(h3-.5)*(.038+spike*.065);
    float l=grey(c);
    float d=clamp(pow(max(0.,l),.92)*1.16-.08+flicker+grain*.06,0.,1.);
-   vec3 duo=mix(bg,ink,d);
+   vec3 duo=mix(bg,ink,d*mix(.62,1.,preview));
    float vy=uv.y;
    float vMask=
     vy<.22?mix(.32,.46,vy/.22):
@@ -202,16 +202,17 @@ window.visuals=(()=>{
    float lR=grey(textureLod(cover,baseUV+ca+.5,1.2).rgb);
    float lG=grey(textureLod(cover,baseUV+.5,1.2).rgb);
    float lB=grey(textureLod(cover,baseUV-ca+.5,1.2).rgb);
-   vec3 cR=mix(bg,ink,clamp(pow(max(0.,lR),.9)*1.18-.08,0.,1.));
-   vec3 cG=mix(bg,ink,clamp(pow(max(0.,lG),.9)*1.18-.08,0.,1.));
-   vec3 cB=mix(bg,ink,clamp(pow(max(0.,lB),.9)*1.18-.08,0.,1.));
+   float hiCap=mix(.64,1.,preview);
+   vec3 cR=mix(bg,ink,clamp(pow(max(0.,lR),.9)*1.18-.08,0.,1.)*hiCap);
+   vec3 cG=mix(bg,ink,clamp(pow(max(0.,lG),.9)*1.18-.08,0.,1.)*hiCap);
+   vec3 cB=mix(bg,ink,clamp(pow(max(0.,lB),.9)*1.18-.08,0.,1.)*hiCap);
    vec3 col=vec3(cR.r,cG.g,cB.b);
    vec3 L1=normalize(vec3(-.42,.62,.66));
    vec3 L2=normalize(vec3(.55,-.35,.75));
    float spec1=pow(max(0.,dot(N,L1)),26.);
    float spec2=pow(max(0.,dot(N,L2)),16.);
    float caustic=clamp(length(grad)*.045,0.,1.)*pow(max(0.,h0*.5+.5),2.2);
-   col+=mix(ink,vec3(1.),.65)*(spec1*.52+spec2*.18+fresnel*.30+caustic*.22);
+   col+=mix(ink,vec3(1.),.65)*(spec1*.52+spec2*.18+fresnel*.30+caustic*.22)*hiCap;
    col*=1.-clamp(-h0,0.,1.)*.18;
    float vy=uv.y;
    float vMask=
