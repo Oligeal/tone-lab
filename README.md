@@ -1,4 +1,4 @@
-# Tone Lab
+# Tunes Lab
 
 Interactive 3D musical archive exploring five eras of listening (`1970s`, `1980s`, `1990s`, `2000s`, `Today`), with 50 curated UK albums, interactive WebGL hardware models, curved glass transitions, custom live WebGL2 era surfaces, procedural Cassette Mechanical Detents UI sound effects, and live Spotify playback.
 
@@ -46,9 +46,6 @@ No build command, environment variables, or dependencies are needed:
 
 ## External Runtime Services (Public, No Keys Required)
 
-- **Spotify Embed IFrame API & oEmbed** (`open.spotify.com`) — works for all online visitors with no login or API keys required:
-  - Logged-out visitors and browsers blocking cross-site cookies hear clean **30-second Spotify previews**; logged-in Spotify users get full tracks that jump straight to the chorus hook.
-  - Uses a single persistent in-viewport Spotify iframe (`loadUri`) so playback and user activation survive track, album, and era switches.
-  - On strict browsers (iOS Safari, Firefox, ad-blocked environments) where programmatic autoplay is blocked or the IFrame API times out, an interactive floating Spotify player card automatically appears above the dock (and auto-closes once playback starts), with a direct **Open in Spotify ↗** link.
-  - Album artwork is loaded through a concurrency-limited, retrying oEmbed queue cached in `localStorage`.
+- **Native HTML5 Audio Previews (`audio-ssl.itunes.apple.com` / `itunes.apple.com`)** — instant 30-second studio previews triggered by the 1-tap entry screen, working reliably across every desktop and mobile browser (Chrome, Safari, iOS Safari, Firefox, Edge) with no login, cookies, or API keys required.
+- **Spotify Embed IFrame API & oEmbed (`open.spotify.com`)** — loaded on demand when visitors open **Spotify player** or Collection **Tracks** (or click **Open in Spotify ↗**) to play full tracks, jump to curated chorus hooks (when signed in), and fetch album artwork via a concurrency-limited, retrying oEmbed queue cached in `localStorage`.
 - **Neue Haas Grotesk Display Pro** (`fonts.cdnfonts.com`) — headline display font with Helvetica Neue / Arial fallbacks.
