@@ -176,6 +176,7 @@ window.visuals=(()=>{
    vMask=mix(vMask,1.,step(size.x,size.y));
    float radial=length((uv-vec2(.5,.55))*vec2(1.,size.y/size.x));
    float cAlpha=mix(.14,1.,smoothstep(.05,.42,radial));
+   cAlpha=mix(cAlpha,1.,step(size.x,size.y));
    float alpha=mix(vMask*cAlpha,1.,preview);
    pixel=vec4(duo*alpha,alpha);return;
   }
@@ -223,6 +224,7 @@ window.visuals=(()=>{
    vMask=mix(vMask,1.,step(size.x,size.y));
    float radial=length((uv-vec2(.5,.55))*vec2(1.,size.y/size.x));
    float cAlpha=mix(.22,1.,smoothstep(.04,.38,radial));
+   cAlpha=mix(cAlpha,1.,step(size.x,size.y));
    float alpha=mix(vMask*cAlpha,1.,preview);
    pixel=vec4(col*alpha,alpha);return;
   }
@@ -260,6 +262,7 @@ window.visuals=(()=>{
    vMask=mix(vMask,1.,step(size.x,size.y));
    float radial=length((uv-vec2(.5,.54))*vec2(1.,size.y/size.x));
    float cAlpha=mix(.58,1.,smoothstep(.06,.42,radial));
+   cAlpha=mix(cAlpha,1.,step(size.x,size.y));
    float alpha=mix(vMask*cAlpha,1.,preview);
    pixel=vec4(col*alpha,alpha);return;
   }
