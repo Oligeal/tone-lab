@@ -9,7 +9,12 @@ import {makeTeac} from './teac.js?v=173';
 const teac=new URLSearchParams(location.search).get('deck')!=='sony';
 const canvas=document.getElementById('turntable');
 const gl=canvas.getContext('webgl2',{alpha:true,antialias:true});
-if(gl)mount();else{document.body.classList.add('fallback-2d');window.renderDevice?.(Number(document.body.dataset.index)||0);}
+function notifyStageReady(){
+ if(window.__stageReady)return;
+ window.__stageReady=true;
+ window.dispatchEvent(new Event('stage-ready'));
+}
+if(gl)mount();else{document.body.classList.add('fallback-2d');window.renderDevice?.(Number(document.body.dataset.index)||0);notifyStageReady();}
 function mount(){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(25,1,60,8000);
  const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true,alpha:true});
@@ -36,6 +41,12 @@ function mount(){
   setBaseLights(i);discEdge.visible=i===2;
   renderer.toneMappingExposure=i===0?1.03:1.08;
  }
+ let deckMounted=false, woodReady=!teac;
+ function checkStageReady(){
+  if(window.__stageReady||!deckMounted||!woodReady)return;
+  requestAnimationFrame(()=>requestAnimationFrame(notifyStageReady));
+ }
+ if(teac)window.addEventListener('texture-loaded',()=>{woodReady=true;checkStageReady()},{once:true});
  const {deck,rotor,arm,floor,switches,orange,lid,setAlbum}=teac?makeTeac(new URLSearchParams(location.search).get('vinyl')==='clear'):makeDeck();
  let speed=0;const rates=[100/3,45,78];
  const focus=new T.Vector3(),direction=new T.Vector3();
@@ -284,6 +295,7 @@ function mount(){
    document.body.classList.remove('fallback-2d');document.body.classList.add('model');
    canvas.setAttribute('aria-label',document.querySelector('h1').textContent+'. Drag anywhere to orbit in 3D, scroll to zoom, or swipe from the screen edges to switch players.');
    home();size(true);motor(actions[i]);updateDisplay();
+   if(ticket===1){deckMounted=true;checkStageReady()}
    if(!reduce.matches){
     const to=heroSpherical(i);to.radius=base;
     if(ticket===1){
@@ -301,7 +313,7 @@ function mount(){
     }
     auto(true);
    }
-  }catch(err){console.error('3D model unavailable',err);model=null;document.body.classList.remove('model');document.body.classList.add('fallback-2d');window.renderDevice?.(i)}
+  }catch(err){console.error('3D model unavailable',err);model=null;document.body.classList.remove('model');document.body.classList.add('fallback-2d');window.renderDevice?.(i);notifyStageReady()}
  }
  function sync(){
   const i=Number(document.body.dataset.index);

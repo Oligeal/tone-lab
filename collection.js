@@ -569,13 +569,20 @@ function loadPlayer(autoplay,requested=null){
 }
 
 // ── Entry Gate ───────────────────────────────────────────────────────
+let gateReady=!entryGate;
+function markGateReady(){
+ if(gateReady)return;
+ gateReady=true;
+ entryGate?.classList.add('ready');
+ enterSound?.removeAttribute('aria-disabled');
+}
 function dismissEntryGate(){
  if(!entryGate)return;
  entryGate.classList.add('leaving');
  setTimeout(()=>{entryGate.hidden=true},400);
 }
 function enterWithSound(){
- if(entered)return;
+ if(entered||!gateReady)return;
  entered=true;
  soundMuted=false;muteEnforced=false;pauseGuardUntil=0;
  activeEngine='audio';
@@ -592,7 +599,7 @@ function enterWithSound(){
  }
 }
 function enterMutedState(){
- if(entered)return;
+ if(entered||!gateReady)return;
  entered=true;
  soundMuted=true;
  audio.pause();
@@ -600,6 +607,8 @@ function enterMutedState(){
  dismissEntryGate();
 }
 if(entryGate){
+ if(window.__stageReady)markGateReady();
+ else{window.addEventListener('stage-ready',markGateReady,{once:true});setTimeout(markGateReady,2200);}
  entryGate.addEventListener('click',enterWithSound);
  enterSound?.addEventListener('click',e=>{e.stopPropagation();enterWithSound()});
  document.addEventListener('keydown',e=>{
