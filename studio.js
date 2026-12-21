@@ -9,7 +9,7 @@ import {makeTeac} from './teac.js?v=173';
 const teac=new URLSearchParams(location.search).get('deck')!=='sony';
 const canvas=document.getElementById('turntable');
 const gl=canvas.getContext('webgl2',{alpha:true,antialias:true});
-if(gl)mount();
+if(gl)mount();else{document.body.classList.add('fallback-2d');window.renderDevice?.(Number(document.body.dataset.index)||0);}
 function mount(){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(25,1,60,8000);
  const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true,alpha:true});
@@ -281,7 +281,7 @@ function mount(){
    orbit.maxPolarAngle=polarLimit(i);
    lastPlaying=document.body.dataset.playing==='true';
    if(i!==2)actions[i]=lastPlaying;
-   document.body.classList.add('model');
+   document.body.classList.remove('fallback-2d');document.body.classList.add('model');
    canvas.setAttribute('aria-label',document.querySelector('h1').textContent+'. Drag anywhere to orbit in 3D, scroll to zoom, or swipe from the screen edges to switch players.');
    home();size(true);motor(actions[i]);updateDisplay();
    if(!reduce.matches){
@@ -301,7 +301,7 @@ function mount(){
     }
     auto(true);
    }
-  }catch(err){console.error('3D model unavailable',err);model=null;document.body.classList.remove('model');renderDevice(i)}
+  }catch(err){console.error('3D model unavailable',err);model=null;document.body.classList.remove('model');document.body.classList.add('fallback-2d');window.renderDevice?.(i)}
  }
  function sync(){
   const i=Number(document.body.dataset.index);
@@ -361,7 +361,7 @@ function mount(){
   s.phi=T.MathUtils.clamp(s.phi+(e.key==='ArrowUp'?-.15:.15),orbit.minPolarAngle,orbit.maxPolarAngle);
   camera.position.setFromSpherical(s.makeSafe()).add(focus);orbit.update();start();
  }};
- document.addEventListener('visibilitychange',start);canvas.addEventListener('webglcontextlost',()=>document.body.classList.remove('model'));
+ document.addEventListener('visibilitychange',start);canvas.addEventListener('webglcontextlost',()=>{document.body.classList.remove('model');document.body.classList.add('fallback-2d');window.renderDevice?.(active);});
  new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-index','data-playing','open']});
  // Render a pair of snapshots using the same lighting, objects and framing as
  // the live view. Only the compositing shader runs during a held swipe.

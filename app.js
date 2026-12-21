@@ -54,7 +54,7 @@ function commitPlayer(n){
  applyTheme(index);
  $('#palette strong').textContent=name+($('#pairs').childElementCount?' colours':' filters');
  $('h1').innerHTML='<span class="eraText">'+name.replace(/^(\d{4})(s)$/,'$1<span class="suf">$2</span>')+'</span>';
- if(!body.classList.contains('model'))renderDevice(index);
+ if(body.classList.contains('fallback-2d'))renderDevice(index);
  device.alt=model+' — '+format;
  $('#position').textContent='0'+(index+1);
  $('#scale input').value=index;$('#scale input').setAttribute('aria-valuetext',name);
