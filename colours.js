@@ -2,8 +2,8 @@
   // Reference swatches. Give smaller type a separate ink where the display
   // pairing is better suited to large letters and graphic accents.
   const studies = [
-    // 1970s / Record Player has a fixed Warm cream & vermilion palette and Halftone background.
-    [['Warm cream & vermilion', '#f3ebd8', '#c92a17']],
+    // 1970s / Record Player has a fixed Vermilion & warm cream palette and Halftone background.
+    [['Vermilion & warm cream', '#c92a17', '#f3ebd8']],
     // 1980s / Walkman has a fixed Pool blue & hot magenta palette and Grooves background.
     [['Pool blue & hot magenta', '#15c3ff', '#ea3d85']],
     // 1990s / CD Player has a fixed Urban Hymns palette and Dither background.
