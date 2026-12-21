@@ -199,6 +199,8 @@ body #next.nudge::after{content:'';position:absolute;inset:-1px;border-radius:in
 /* Mobile design review polish (390×844, 375×667, and narrow viewports) */
 @media(max-width:760px),(max-aspect-ratio:1/1){
   body:before{display:none}
+  #soundToggle{display:none}
+  #shelf{background:var(--bg)}
   header{position:fixed;gap:0}
   .brand{font-size:19px;line-height:1;height:62px}
   #library{font-size:0;line-height:1;height:62px;gap:0;padding:0;justify-content:flex-end}
