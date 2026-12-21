@@ -65,9 +65,7 @@ window.visuals=(()=>{
            mix(.45,.38,(vy-.87)/.13);
    float radial=length((uv-vec2(.5,.55))*vec2(1.,size.y/size.x));
    float cAlpha=mix(.14,1.,smoothstep(.05,.42,radial));
-   vec2 capD=(uv-vec2(.5,.855))/vec2(.24,.058);
-   float capClear=smoothstep(.45,1.05,length(capD));
-   float alpha=dotMask*mix(.58*vMask*cAlpha*capClear,1.,preview);
+   float alpha=dotMask*mix(.58*vMask*cAlpha,1.,preview);
    pixel=vec4(ink*alpha,alpha);return;
   }
   if(mode==13){
@@ -136,9 +134,7 @@ window.visuals=(()=>{
     vy<.74?mix(.96,1.,(vy-.40)/.34):
     vy<.88?mix(1.,.64,(vy-.74)/.14):
            mix(.64,.52,(vy-.88)/.12);
-   vec2 capD=(uv-vec2(.5,.855))/vec2(.25,.058);
-   float capClear=smoothstep(.35,1.,length(capD));
-   float alpha=mix(vMask*capClear,1.,preview);
+   float alpha=mix(vMask,1.,preview);
    pixel=vec4(col*alpha,alpha);return;
   }
   if(mode==14){
@@ -177,9 +173,7 @@ window.visuals=(()=>{
            mix(.42,.28,(vy-.87)/.13);
    float radial=length((uv-vec2(.5,.55))*vec2(1.,size.y/size.x));
    float cAlpha=mix(.14,1.,smoothstep(.05,.42,radial));
-   vec2 capD=(uv-vec2(.5,.855))/vec2(.24,.058);
-   float capClear=smoothstep(.45,1.05,length(capD));
-   float alpha=mix(vMask*cAlpha*capClear,1.,preview);
+   float alpha=mix(vMask*cAlpha,1.,preview);
    pixel=vec4(duo*alpha,alpha);return;
   }
   if(mode==15){
@@ -225,9 +219,7 @@ window.visuals=(()=>{
            mix(.44,.32,(vy-.87)/.13);
    float radial=length((uv-vec2(.5,.55))*vec2(1.,size.y/size.x));
    float cAlpha=mix(.22,1.,smoothstep(.04,.38,radial));
-   vec2 capD=(uv-vec2(.5,.855))/vec2(.24,.058);
-   float capClear=smoothstep(.45,1.05,length(capD));
-   float alpha=mix(vMask*cAlpha*capClear,1.,preview);
+   float alpha=mix(vMask*cAlpha,1.,preview);
    pixel=vec4(col*alpha,alpha);return;
   }
   if(mode==16){
@@ -263,9 +255,7 @@ window.visuals=(()=>{
            mix(.48,.38,(vy-.89)/.11);
    float radial=length((uv-vec2(.5,.54))*vec2(1.,size.y/size.x));
    float cAlpha=mix(.58,1.,smoothstep(.06,.42,radial));
-   vec2 capD=(uv-vec2(.5,.855))/vec2(.24,.058);
-   float capClear=smoothstep(.4,1.,length(capD));
-   float alpha=mix(vMask*cAlpha*capClear,1.,preview);
+   float alpha=mix(vMask*cAlpha,1.,preview);
    pixel=vec4(col*alpha,alpha);return;
   }
   vec2 p=(uv-.5)*size/max(size.x,size.y);

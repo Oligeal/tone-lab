@@ -2,8 +2,8 @@
   // Reference swatches. Give smaller type a separate ink where the display
   // pairing is better suited to large letters and graphic accents.
   const studies = [
-    // 1970s / Record Player has a fixed Warm cream & vermilion palette and Halftone background.
-    [['Warm cream & vermilion', '#f3ebd8', '#c92a17']],
+    // 1970s / Record Player has a fixed Cream & oxblood palette and Halftone background.
+    [['Cream & oxblood', '#e5dfd1', '#4a272d']],
     // 1980s / Walkman has a fixed Pool blue & hot magenta palette and Grooves background.
     [['Pool blue & hot magenta', '#15c3ff', '#ea3d85']],
     // 1990s / CD Player has a fixed Urban Hymns palette and Dither background.
@@ -47,12 +47,13 @@
     pairing.setAttribute('aria-label', hasPairs ? 'Explore player colours' : 'Choose background filter');
     if (paletteTitle) paletteTitle.textContent = hasPairs ? 'Player colours' : 'Background filters';
     if (!hasPairs) { pairs.replaceChildren(); return; }
-    pairs.replaceChildren(...studies[i].map(([name, bg, display], n) => {
+    pairs.replaceChildren(...studies[i].map(([name, bg, display, ink = display], n) => {
       const button = document.createElement('button');
       const chip = document.createElement('span');
       chip.className = 'duo';
       chip.style.setProperty('--bg', bg);
       chip.style.setProperty('--display', display);
+      chip.style.setProperty('--ink', ink);
       button.append(chip, name);
       button.onclick = () => {
         picked[i] = n;
