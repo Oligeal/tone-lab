@@ -2,8 +2,8 @@
 // per-frame pixel filter, leaving the GPU free for the interactive models.
 (()=>{
  const modes=['Plain','Halftone','Glow','Reeded glass','Grooves','Waveform','Pixels','Risograph'];
- if(window.visuals)modes.push('Liquid','Prism','Kaleido','Echo','Kaleido dots','Live grooves','Jitter blur','Glass ripples','Silk refraction','Stipple grain');
- const stippleGrainMode=modes.indexOf('Stipple grain');
+ if(window.visuals)modes.push('Liquid','Prism','Kaleido','Echo','Kaleido dots','Live grooves','Jitter blur','Glass ripples','Silk refraction','Fine mist');
+ const fineMistMode=modes.indexOf('Fine mist');
  const liveGroovesMode=modes.indexOf('Live grooves');
  const jitterBlurMode=modes.indexOf('Jitter blur');
  const glassRipplesMode=modes.indexOf('Glass ripples');
@@ -15,12 +15,12 @@
  const blurMode=modes.length;
  modes.push('Blur');
  const stage=document.getElementById('artStage'),picker=document.getElementById('effects');
- const key=i=>i===0?'sound-studies:art:vinyl-70s-stipple-grain':i===2?'sound-studies:art:cd-pixel-explore':'sound-studies:art:'+i;
- const fixed={0:stippleGrainMode>=0?stippleGrainMode:modes.indexOf('Halftone'),1:liveGroovesMode>=0?liveGroovesMode:modes.indexOf('Grooves'),2:jitterBlurMode>=0?jitterBlurMode:blurMode,3:glassRipplesMode>=0?glassRipplesMode:modes.indexOf('Grooves'),4:silkRefractionMode>=0?silkRefractionMode:modes.indexOf('Soft light')};
+ const key=i=>i===0?'sound-studies:art:vinyl-70s-fine-mist':i===2?'sound-studies:art:cd-pixel-explore':'sound-studies:art:'+i;
+ const fixed={0:fineMistMode>=0?fineMistMode:modes.indexOf('Halftone'),1:liveGroovesMode>=0?liveGroovesMode:modes.indexOf('Grooves'),2:jitterBlurMode>=0?jitterBlurMode:blurMode,3:glassRipplesMode>=0?glassRipplesMode:modes.indexOf('Grooves'),4:silkRefractionMode>=0?silkRefractionMode:modes.indexOf('Soft light')};
  const defaults={};
  const isLive=m=>window.visuals&&m>=8&&m<blendStart;
- const alwaysMove=m=>(stippleGrainMode>=0&&m===stippleGrainMode)||(liveGroovesMode>=0&&m===liveGroovesMode)||(jitterBlurMode>=0&&m===jitterBlurMode)||(glassRipplesMode>=0&&m===glassRipplesMode)||(silkRefractionMode>=0&&m===silkRefractionMode);
- const visibleFor=(i,m)=>m!==stippleGrainMode&&m!==liveGroovesMode&&m!==jitterBlurMode&&m!==glassRipplesMode&&m!==silkRefractionMode;
+ const alwaysMove=m=>(fineMistMode>=0&&m===fineMistMode)||(liveGroovesMode>=0&&m===liveGroovesMode)||(jitterBlurMode>=0&&m===jitterBlurMode)||(glassRipplesMode>=0&&m===glassRipplesMode)||(silkRefractionMode>=0&&m===silkRefractionMode);
+ const visibleFor=(i,m)=>m!==fineMistMode&&m!==liveGroovesMode&&m!==jitterBlurMode&&m!==glassRipplesMode&&m!==silkRefractionMode;
  const selection=albums.map((_,i)=>{
   if(i in fixed)return fixed[i];
   try{const saved=localStorage.getItem(key(i));if(saved!==null&&modes[+saved]&&visibleFor(i,+saved))return +saved}catch{}
