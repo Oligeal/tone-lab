@@ -279,10 +279,13 @@ audio.addEventListener('pause',()=>{
 });
 audio.addEventListener('ended',()=>{
  if(activeEngine!=='audio')return;
+ if(!soundMuted&&entered){
+  if(shelf.open&&!inspect)choose(goal+1,true);
+  else skipArtist(1);
+  return;
+ }
  playing=false;
  playLabel();
- hint.textContent='30s preview ended · Open in Spotify for full track';
- playbackNotice('30s preview ended',true);
  updateCardAria();
 });
 audio.addEventListener('error',()=>{
