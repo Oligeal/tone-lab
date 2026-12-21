@@ -63,6 +63,7 @@ window.visuals=(()=>{
     vy<.70?mix(1.,.97,(vy-.53)/.17):
     vy<.87?mix(.97,.45,(vy-.70)/.17):
            mix(.45,.38,(vy-.87)/.13);
+   vMask=mix(vMask,1.,step(size.x,size.y));
    float radial=length((uv-vec2(.5,.55))*vec2(1.,size.y/size.x));
    float cAlpha=mix(.14,1.,smoothstep(.05,.42,radial));
    float alpha=dotMask*mix(.58*vMask*cAlpha,1.,preview);
@@ -134,6 +135,7 @@ window.visuals=(()=>{
     vy<.74?mix(.96,1.,(vy-.40)/.34):
     vy<.88?mix(1.,.64,(vy-.74)/.14):
            mix(.64,.52,(vy-.88)/.12);
+   vMask=mix(vMask,1.,step(size.x,size.y));
    float alpha=mix(vMask,1.,preview);
    pixel=vec4(col*alpha,alpha);return;
   }
@@ -171,6 +173,7 @@ window.visuals=(()=>{
     vy<.70?mix(1.,.96,(vy-.53)/.17):
     vy<.87?mix(.96,.42,(vy-.70)/.17):
            mix(.42,.28,(vy-.87)/.13);
+   vMask=mix(vMask,1.,step(size.x,size.y));
    float radial=length((uv-vec2(.5,.55))*vec2(1.,size.y/size.x));
    float cAlpha=mix(.14,1.,smoothstep(.05,.42,radial));
    float alpha=mix(vMask*cAlpha,1.,preview);
@@ -217,6 +220,7 @@ window.visuals=(()=>{
     vy<.70?mix(1.,.96,(vy-.53)/.17):
     vy<.87?mix(.96,.44,(vy-.70)/.17):
            mix(.44,.32,(vy-.87)/.13);
+   vMask=mix(vMask,1.,step(size.x,size.y));
    float radial=length((uv-vec2(.5,.55))*vec2(1.,size.y/size.x));
    float cAlpha=mix(.22,1.,smoothstep(.04,.38,radial));
    float alpha=mix(vMask*cAlpha,1.,preview);
@@ -253,6 +257,7 @@ window.visuals=(()=>{
     vy<.74?mix(1.,.96,(vy-.55)/.19):
     vy<.89?mix(.96,.48,(vy-.74)/.15):
            mix(.48,.38,(vy-.89)/.11);
+   vMask=mix(vMask,1.,step(size.x,size.y));
    float radial=length((uv-vec2(.5,.54))*vec2(1.,size.y/size.x));
    float cAlpha=mix(.58,1.,smoothstep(.06,.42,radial));
    float alpha=mix(vMask*cAlpha,1.,preview);
