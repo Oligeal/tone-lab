@@ -252,7 +252,7 @@ audio.addEventListener('playing',()=>{
  preview=true;
  playLabel();
  playbackNotice('',true);
- hint.textContent='30s studio preview · Play full track in Spotify below or open ↗';
+ hint.textContent='30s preview · Full track in Spotify ↗';
  updateCardAria();
 });
 audio.addEventListener('timeupdate',()=>{
@@ -542,7 +542,7 @@ function loadPlayer(autoplay,requested=null){
  playbackNotice('');
  syncLinks();
  if(changed)window.dispatchEvent(new CustomEvent('album-change',{detail:{title,artist,id,era:activeEra}}));
- hint.textContent='30s studio preview · Play full track in Spotify below or open ↗';
+ hint.textContent='30s preview · Full track in Spotify ↗';
  if(spotifyMounted)syncSpotifyUri();
 
  const gen=previewReqGen;
@@ -753,7 +753,7 @@ function choose(next,autoplay=true,initial=false){
  if(initial){pos=previousPosition=goal;velocity=0}
  const [title,artist,year,id]=selected();
  $('#announce').textContent=`${title}, ${artist}, ${year}`;
- $('#spotify').href=albumUrl(id);scrub.setAttribute('aria-valuetext',title);
+ const sp=$('#spotify');if(sp)sp.href=albumUrl(id);scrub.setAttribute('aria-valuetext',title);
  cards.forEach((card,i)=>{
   card.tabIndex=i===n?0:-1;card.setAttribute('aria-current',String(i===n));
   card.setAttribute('aria-label','Play '+albums[activeEra][i][0]);

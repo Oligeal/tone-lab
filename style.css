@@ -196,3 +196,20 @@ body #next.nudge{box-shadow:inset 0 0 0 1px var(--ink)}
 body #next.nudge::after{content:'';position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--ink);pointer-events:none;opacity:0;animation:nextHalo 2.4s cubic-bezier(.16,1,.3,1) infinite}
 @keyframes nextHalo{0%{transform:scale(.96);opacity:.62}72%{transform:scale(1.34);opacity:0}100%{transform:scale(1.34);opacity:0}}
 @media(prefers-reduced-motion:reduce){body #next.nudge::after{display:none}}
+/* Mobile design review polish (390×844, 375×667, and narrow viewports) */
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  header{position:fixed;gap:0}
+  .brand,#library{font-size:19px;line-height:1;height:62px}
+  #library{gap:0}
+  #library .stack{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.82);scale:1;margin:0;display:flex;pointer-events:auto}
+  main .arrow{top:calc(19% + min(13vw,18vh) * 0.5)}
+  #caption{padding:0 24px}
+  body.model footer .dock :is(#spin,#rotate,#zoom),footer .dock :is(#spin,#rotate,#zoom){display:none}
+  body.model footer .dock .transport :is(#songBack,#play,#songNext){width:44px}
+  body.model footer .dock #reset{width:44px}
+  #shelf .timeline{position:absolute;left:50%;top:0;transform:translateX(-50%);gap:10px}
+}
+@media(max-width:380px){
+  .brand,#library{font-size:17px}
+  #library .stack{display:flex;transform:translate(-50%,-50%) scale(.72);scale:1;margin:0}
+}
