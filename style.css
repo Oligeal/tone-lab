@@ -208,7 +208,8 @@ body #next.nudge::after{content:'';position:absolute;inset:-1px;border-radius:in
   .brand{font-size:19px;line-height:1;height:62px}
   #library{font-size:0;line-height:1;height:62px;gap:0;padding:0;justify-content:flex-end}
   #library .stack{position:relative;left:auto;top:auto;transform:none;scale:.82;transform-origin:right center;margin:0;display:flex;pointer-events:auto}
-  main .arrow{top:calc(19% + min(13vw,18vh) * 0.5)}
+  main .arrow{top:calc(19% + (min(13vw,18vh) + 4px) * 0.5)}
+  h1{font-size:calc(min(13vw,18vh) + 4px)}
   #caption{padding:0 24px}
   body.model footer .dock :is(#spin,#rotate,#zoom,#reset),footer .dock :is(#spin,#rotate,#zoom,#reset){display:none}
   body.model footer .dock .transport :is(#songBack,#play,#songNext){width:44px}
