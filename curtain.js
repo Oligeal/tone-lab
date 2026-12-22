@@ -108,9 +108,9 @@ export function installCurtain({canvas,prepare,capture,resume,hitsModel,setDirec
   ctx.fillStyle=grad;ctx.fillRect(-2,-2,4,4);ctx.restore();
   window.drawBackdrop?.(ctx,i,w,h);
   const heading=document.querySelector('h1'),style=getComputedStyle(heading);
-  const size=Math.min(w*.13,h*.18);
+  const size=parseFloat(style.fontSize)||Math.min(w*.13,h*.18);
   const normalTop=matchMedia('(max-height:550px) and (orientation:landscape)').matches?.10:(w<=760||w<=h)?.19:.12;
-  const titleTop=h*normalTop;
+  const titleTop=Number.isFinite(parseFloat(style.top))?parseFloat(style.top):h*normalTop;
   const ls=style.letterSpacing==='normal'?'0px':style.letterSpacing;
   ctx.font=`${style.fontWeight} ${size}px ${style.fontFamily}`;
   ctx.letterSpacing=ls;ctx.fillStyle=theme.display;

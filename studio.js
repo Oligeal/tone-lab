@@ -1,7 +1,7 @@
 import {discShadow} from './discman-finish.js?v=47';
 import {ipodShadow} from './ipod-finish.js?v=43';
 import {walkmanStudio,floorShadow} from './walkman-light.js?v=95';
-import {installCurtain} from './curtain.js?v=160';
+import {installCurtain} from './curtain.js?v=161';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {makeDeck} from './deck.js?v=173';
